@@ -1,0 +1,273 @@
+/* BMW LUXURY - NEW DARK PURPLE THEME (WOPE STYLE)
+   Main Colors: Deep Black, Electric Purple, Neon Magenta
+*/
+
+.value-card__icon svg {
+  width: 35px;
+  height: 35px;
+}
+
+/* --- Scroll Reveal Animations --- */
+.hidden {
+  opacity: 0;
+  transition: all 0.8s ease-out;
+}
+
+.show {
+  opacity: 1;
+  transform: translate(0, 0) !important;
+}
+
+.slide-up { transform: translateY(40px); }
+.slide-right { transform: translateX(-40px); }
+.slide-left { transform: translateX(40px); }
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+  .timeline::after { left: 20px; }
+  .timeline__item {
+    width: 100%;
+    padding-left: 50px;
+    text-align: left;
+  }
+  .timeline__item--even { margin-left: 0; }
+  .timeline__node { left: 11px !important; }
+  
+  .heritage-hero__content { padding: 30px; }
+}
+
+/* Footer Styling Update */
+.footer {
+  border-top: 1px solid var(--glass-border);
+  padding: 60px 0;
+  background: #08040d;
+}
+
+.footer__link:hover {
+  color: var(--primary-neon);
+}
+:root {
+  /* خلفية داكنة جداً مع مسحة أرجوانية */
+  --bg-color: #05010a; 
+  --card-bg: rgba(15, 10, 25, 0.7);
+  
+  /* ألوان النيون الأرجوانية (Primary) */
+  --primary-neon: #a855f7; 
+  --primary-neon-glow: rgba(168, 85, 247, 0.5);
+  
+  /* ألوان النيون الوردي (Secondary) */
+  --secondary-neon: #ec4899;
+  --secondary-neon-glow: rgba(236, 72, 153, 0.5);
+  
+  /* إعدادات الزجاج (Glassmorphism) */
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(168, 85, 247, 0.2);
+  --glass-radius: 16px;
+  
+  /* النصوص */
+  --text-main: #f8fafc;
+  --text-secondary: #94a3b8;
+  
+  --font-primary: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* --- General Reset & Base Styles --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section-padding {
+  padding: 120px 0;
+}
+
+.text-center { text-align: center; }
+
+/* --- Typography Helpers --- */
+.text-neon {
+  color: var(--primary-neon);
+  text-shadow: 0 0 10px var(--primary-neon-glow);
+}
+
+.text-neon-secondary {
+  color: var(--secondary-neon);
+  text-shadow: 0 0 10px var(--secondary-neon-glow);
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+/* --- Glassmorphism Card --- */
+.card--glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+}
+
+/* --- Heritage Hero --- */
+.heritage-hero {
+  position: relative;
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.heritage-hero__bg {
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+  filter: grayscale(100%) brightness(0.3);
+  z-index: -2;
+}
+
+.heritage-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* تدرج إضاءة أرجواني من الأعلى والأسفل */
+  background: radial-gradient(circle at 50% -10%, rgba(168, 85, 247, 0.15), transparent 70%),
+              linear-gradient(180deg, transparent 0%, var(--bg-color) 100%);
+  z-index: -1;
+}
+
+.heritage-hero__content {
+  padding: 60px;
+  max-width: 800px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Vision Section --- */
+.vision {
+  background: radial-gradient(circle at 0% 50%, rgba(168, 85, 247, 0.08), transparent 40%);
+}
+
+.vision__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .vision__grid { grid-template-columns: 1.2fr 1fr; }
+}
+
+.glass-border-img {
+  border-radius: var(--glass-radius);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.2);
+  width: 100%;
+}
+
+/* --- Timeline Section --- */
+.timeline-section {
+  position: relative;
+  background: radial-gradient(circle at 100% 20%, rgba(236, 72, 153, 0.05), transparent 40%);
+}
+
+.timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* الخط المركزي المتدرج */
+.timeline::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--primary-neon), var(--secondary-neon));
+  box-shadow: 0 0 15px var(--primary-neon-glow);
+  top: 0; bottom: 0; left: 50%;
+  transform: translateX(-50%);
+}
+
+.timeline__item {
+  width: 50%;
+  padding: 20px 40px;
+  position: relative;
+  text-align: right;
+}
+
+.timeline__item--even {
+  margin-left: 50%;
+  text-align: left;
+}
+
+.timeline__node {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: var(--bg-color);
+  border: 3px solid var(--primary-neon);
+  border-radius: 50%;
+  top: 30px;
+  right: -9px;
+  z-index: 2;
+  box-shadow: 0 0 10px var(--primary-neon);
+}
+
+.timeline__item--even .timeline__node { left: -9px; }
+
+.timeline__content:hover {
+  border-color: var(--primary-neon);
+  transform: scale(1.02);
+  transition: 0.3s ease;
+}
+
+/* --- Core Values --- */
+.values {
+  background: radial-gradient(circle at 50% 100%, rgba(168, 85, 247, 0.1), transparent 50%);
+}
+
+.values__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.value-card {
+  padding: 50px 30px;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.value-card:hover {
+  transform: translateY(-15px);
+  background: rgba(168, 85, 247, 0.05);
+  border-color: var(--primary-neon);
+}
+
+.value-card__icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+}

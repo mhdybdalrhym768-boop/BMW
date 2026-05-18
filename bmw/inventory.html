@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory | BMW Luxury</title>
+  <meta name="description" content="Explore our complete inventory of luxury BMW models.">
+  <link rel="stylesheet" href="css/g.css">
+  <link rel="stylesheet" href="css/h.css"> <!-- Reusing some card styles -->
+  <link rel="stylesheet" href="css/i.css">
+</head>
+
+<body>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar__container">
+      <a href="index.html" class="navbar__logo">BMW <span>LUXURY</span></a>
+      <ul class="navbar__links">
+        <li><a href="index.html" class="navbar__link">Home</a></li>
+        <li><a href="inventory.html" class="navbar__link active">Inventory</a></li>
+        <li><a href="about.html" class="navbar__link">About</a></li>
+        <li><a href="contact.html" class="navbar__link">Contact</a></li>
+      </ul>
+      <button aria-label="Toggle Navigation" aria-expanded="false" class="navbar__toggle" id="mobile-menu-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <h1 class="page-title">Our <span class="text-neon">Inventory</span></h1>
+      <p class="page-subtitle">Find your perfect drive.</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="inventory">
+    <div class="container inventory__container">
+
+      <!-- Filters -->
+      <aside class="inventory__filter card--glass">
+        <div class="filter-group">
+          <label for="search">Search Models</label>
+          <input type="text" id="search" class="filter-input" placeholder="e.g. M4 Competition">
+        </div>
+
+        <div class="filter-group">
+          <label for="type">Body Type</label>
+          <select id="type" class="filter-select">
+            <option value="All">All Types</option>
+            <option value="Coupe">Coupe</option>
+            <option value="SUV">SUV</option>
+            <option value="Sedan">Sedan</option>
+            <option value="Convertible">Convertible</option>
+          </select>
+        </div>
+
+        <div class="filter-group filter-price">
+          <label for="price">Max Price: $<span id="price-output">150000</span></label>
+          <input type="range" id="price" class="filter-range" min="40000" max="250000" step="5000" value="150000">
+        </div>
+      </aside>
+
+      <!-- Car Grid -->
+      <section class="inventory__grid" id="inventory-grid">
+        <!-- Cars dynamically injected by JS -->
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__container">
+      <a href="index.html" class="navbar__logo">BMW <span>LUXURY</span></a>
+      <div class="footer__socials">
+        <a href="#" class="footer__social-icon" aria-label="Facebook">fb</a>
+        <a href="#" class="footer__social-icon" aria-label="Instagram">ig</a>
+        <a href="#" class="footer__social-icon" aria-label="Twitter">tw</a>
+      </div>
+      <ul class="footer__links">
+        <li><a href="about.html" class="footer__link">About Us</a></li>
+        <li><a href="inventory.html" class="footer__link">Inventory</a></li>
+        <li><a href="contact.html" class="footer__link">Contact</a></li>
+        <li><a href="#" class="footer__link">Privacy Policy</a></li>
+      </ul>
+      <p class="footer__copy">&copy; 2026 BMW Luxury Dealership. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/inventory.js" defer></script>
+</body>
+
+</html>

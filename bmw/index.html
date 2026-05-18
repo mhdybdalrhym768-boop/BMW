@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMW Luxury | Drive the Future</title>
+  <meta name="description" content="Experience high-end, luxury automotive engineering with BMW.">
+  <link rel="stylesheet" href="css/g.css">
+  <link rel="stylesheet" href="css/h.css">
+</head>
+
+<body>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar__container">
+      <a href="index.html" class="navbar__logo">BMW <span>LUXURY</span></a>
+      <ul class="navbar__links">
+        <li><a href="index.html" class="navbar__link active">Home</a></li>
+        <li><a href="inventory.html" class="navbar__link">Inventory</a></li>
+        <li><a href="about.html" class="navbar__link">About</a></li>
+        <li><a href="contact.html" class="navbar__link">Contact</a></li>
+      </ul>
+      <button aria-label="Toggle Navigation" aria-expanded="false" class="navbar__toggle" id="mobile-menu-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="hero__bg-image"></div>
+      <div class="hero__overlay"></div>
+      <div class="container hero__container">
+        <div class="hero__content hidden">
+          <h1 class="hero__title">DRIVE THE <span class="text-neon">FUTURE</span></h1>
+          <p class="hero__subtitle">Experience pure adrenaline, cutting-edge technology, and unparalleled luxury.</p>
+          <div class="hero__cta">
+            <a href="inventory.html" class="btn btn--neon-solid">Explore Models</a>
+            <a href="contact.html" class="btn btn--neon-outline">Book Test Drive</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Featured Models Section -->
+    <section class="featured">
+      <div class="container featured__container">
+        <div class="section-header hidden">
+          <h2 class="section-title">Featured <span class="text-neon">Models</span></h2>
+          <p class="section-subtitle">Excellence engineered for the road.</p>
+        </div>
+
+        <div class="featured__grid">
+          <!-- Card 1 -->
+          <article class="card--glass card--featured hidden delay-1">
+            <a href="pages/m4-competition.html" style="text-decoration: none; display: block;">
+              <div class="card__image-container">
+                <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?q=80&w=800&auto=format&fit=crop"
+                  alt="BMW M4 Competition" class="card__img" loading="lazy">
+                <div class="card__badge">NEW</div>
+              </div>
+            </a>
+            <div class="card__content">
+              <h3 class="card__title">M4 Competition</h3>
+              <ul class="card__specs">
+                <li>HP: <span class="text-neon">503</span></li>
+                <li>0-100: <span class="text-neon">3.8s</span></li>
+              </ul>
+              <a href="pages/m4-competition.html" class="btn btn--neon-outline card__link">View Details</a>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card--glass card--featured hidden delay-2">
+            <a href="pages/x5m.html" style="text-decoration: none; display: block;">
+              <div class="card__image-container">
+                <img src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?q=80&w=800&auto=format&fit=crop"
+                  alt="BMW X5 M" class="card__img" loading="lazy">
+              </div>
+            </a>
+            <div class="card__content">
+              <h3 class="card__title">X5 M</h3>
+              <ul class="card__specs">
+                <li>HP: <span class="text-neon">600</span></li>
+                <li>0-100: <span class="text-neon">3.9s</span></li>
+              </ul>
+              <a href="pages/x5m.html" class="btn btn--neon-outline card__link">View Details</a>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card--glass card--featured hidden delay-3">
+            <a href="pages/i8-roadster.html" style="text-decoration: none; display: block;">
+              <div class="card__image-container">
+                <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?q=80&w=800&auto=format&fit=crop"
+                  alt="BMW i8" class="card__img" loading="lazy">
+                <div class="card__badge card__badge--eco">ELECTRIC</div>
+              </div>
+            </a>
+            <div class="card__content">
+              <h3 class="card__title">i8 Roadster</h3>
+              <ul class="card__specs">
+                <li>HP: <span class="text-neon">369</span></li>
+                <li>0-100: <span class="text-neon">4.4s</span></li>
+              </ul>
+              <a href="pages/i8-roadster.html" class="btn btn--neon-outline card__link">View Details</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+      <div class="container stats__container hidden">
+        <div class="stats__grid">
+          <div class="stat-item card--glass">
+            <div class="stat-icon">🏎️</div>
+            <div class="stat-value"><span class="counter" data-target="3.5">0</span>s</div>
+            <div class="stat-label">0–100 km/h</div>
+          </div>
+          <div class="stat-item card--glass">
+            <div class="stat-icon">🐎</div>
+            <div class="stat-value"><span class="counter" data-target="617">0</span>+</div>
+            <div class="stat-label">Horsepower</div>
+          </div>
+          <div class="stat-item card--glass">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-value"><span class="counter" data-target="100">0</span>%</div>
+            <div class="stat-label">Electric Innovation</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__container">
+      <a href="index.html" class="navbar__logo">BMW <span>LUXURY</span></a>
+      <div class="footer__socials">
+        <a href="#" class="footer__social-icon" aria-label="Facebook">fb</a>
+        <a href="#" class="footer__social-icon" aria-label="Instagram">ig</a>
+        <a href="#" class="footer__social-icon" aria-label="Twitter">tw</a>
+      </div>
+      <ul class="footer__links">
+        <li><a href="about.html" class="footer__link">About Us</a></li>
+        <li><a href="inventory.html" class="footer__link">Inventory</a></li>
+        <li><a href="contact.html" class="footer__link">Contact</a></li>
+        <li><a href="#" class="footer__link">Privacy Policy</a></li>
+      </ul>
+      <p class="footer__copy">&copy; 2026 BMW Luxury Dealership. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+
+</html>

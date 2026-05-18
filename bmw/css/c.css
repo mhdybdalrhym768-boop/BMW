@@ -1,0 +1,277 @@
+/* Contact Hero Header */
+.contact-hero {
+  padding-top: 150px;
+  padding-bottom: 60px;
+  background: radial-gradient(circle at center top, rgba(168, 85, 247, 0.15), var(--bg-color) 60%);
+}
+
+.contact-hero__title {
+  font-size: 3.5rem;
+  margin-bottom: 16px;
+}
+
+.contact-hero__subtitle {
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+}
+
+/* Dual Column Layout */
+.contact-grid-section {
+  padding-bottom: 100px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle background glow effect for layout context */
+.contact-grid-section::before {
+  content: '';
+  position: absolute;
+  top: 10%; left: -10%;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle at center, rgba(168, 85, 247, 0.08), transparent 70%);
+  pointer-events: none;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 60px;
+  align-items: flex-start;
+}
+
+@media screen and (min-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}
+
+/* Contact Info Area */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.contact-info__title {
+  font-size: 2rem;
+  margin-bottom: 16px;
+}
+
+.contact-info__list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact-info__item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.contact-info__icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(168, 85, 247, 0.1);
+  box-shadow: 0 0 15px var(--primary-neon-glow);
+  flex-shrink: 0;
+}
+
+.contact-info__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.contact-info__details h4 {
+  font-family: var(--font-primary);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.contact-info__details p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.whatsapp-btn {
+  display: inline-flex;
+  gap: 12px;
+  align-self: flex-start;
+  margin-top: 20px;
+  animation: attentionPulse 3s infinite alternate;
+}
+
+@keyframes attentionPulse {
+  0% { transform: scale(1); box-shadow: 0 0 10px rgba(168, 85, 247, 0.4); }
+  100% { transform: scale(1.05); box-shadow: 0 0 25px rgba(168, 85, 247, 0.7); }
+}
+
+/* Booking Form Container */
+.contact-form-container {
+  position: relative;
+  overflow: hidden;
+  padding: 40px;
+  min-height: 500px;
+}
+
+.form-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Interactive Glow Area Effect */
+.form-glow-follow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle at center, rgba(168, 85, 247, 0.15) 0%, transparent 60%);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%); /* centered on cursor */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.contact-form-container:hover .form-glow-follow {
+  opacity: 1;
+}
+
+.form__title {
+  font-size: 1.75rem;
+  margin-bottom: 30px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  transition: opacity 0.4s ease;
+}
+
+.contact-form.hidden-instant {
+  display: none;
+  opacity: 0;
+}
+
+.form__group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.form__input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--glass-border);
+  color: var(--text-primary);
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  padding: 12px 0;
+  transition: all 0.3s ease;
+}
+
+/* Specific styling for <select> and <date> to fix transparent bg on options */
+.form__input option, .form__input::-webkit-calendar-picker-indicator {
+  background-color: var(--surface-color);
+  color: var(--text-primary);
+}
+
+.form__input:focus {
+  outline: none;
+  border-bottom-color: var(--primary-neon);
+  box-shadow: 0 10px 15px -10px rgba(168, 85, 247, 0.5); /* Bottom glow */
+}
+
+/* Hover effect on input wrapper for extra premium feel */
+.form__group:hover .form__input {
+  border-bottom-color: rgba(168, 85, 247, 0.4);
+}
+
+.form__group:hover .form__input:focus {
+  border-bottom-color: var(--primary-neon);
+}
+
+/* Basic Live Error Styling */
+.form__error {
+  color: #ff3366; /* Neon Red */
+  font-size: 0.8rem;
+  margin-top: 6px;
+  text-shadow: 0 0 5px rgba(255, 51, 102, 0.4);
+  display: none; /* hidden by default */
+}
+
+.form__input.error {
+  border-bottom-color: #ff3366;
+}
+
+.form__input.error + .form__error {
+  display: block;
+}
+
+.form__submit {
+  margin-top: 10px;
+  background-color: var(--primary-neon);
+  color: #fff;
+  /* Hover effect handles color change defined in next block */
+}
+
+.form__submit:hover {
+  background-color: var(--secondary-neon);
+  box-shadow: 0 0 25px rgba(236, 72, 153, 0.8), 0 0 45px rgba(236, 72, 153, 0.5);
+  color: #fff;
+}
+
+/* Form Success state */
+.form__success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  min-height: 350px;
+  gap: 16px;
+  animation: fadeInSuccess 0.8s ease forwards;
+}
+
+.form__success.hidden-instant {
+  display: none;
+}
+
+@keyframes fadeInSuccess {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 15px var(--primary-neon));
+}
+
+.form__success h3 {
+  font-size: 2rem;
+}
+
+.form__success p {
+  color: var(--text-secondary);
+}
+
+/* Map Section */
+.map-section {
+  width: 100%;
+}
+
+.map-iframe {
+  display: block;
+  filter: grayscale(100%) invert(90%) contrast(1.2) hue-rotate(260deg);
+  /* Adjusted hue-rotate to match the purple/pink aesthetic of the new theme */
+}

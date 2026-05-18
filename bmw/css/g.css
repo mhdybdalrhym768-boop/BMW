@@ -1,0 +1,315 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Syncopate:wght@400;700&display=swap');
+
+:root {
+  /* Colors */
+  --bg-color: #05010a;
+  --surface-color: #0b0615;
+  --primary-neon: #a855f7;
+  --secondary-neon: #ec4899;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(168, 85, 247, 0.2);
+  --glass-blur: blur(10px);
+  --glass-radius: 16px;
+
+  /* Typography */
+  --font-primary: 'Inter', sans-serif;
+  --font-accent: 'Syncopate', sans-serif;
+
+  /* Transitions */
+  --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Glassmorphism Utility */
+.card--glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  overflow: hidden;
+}
+
+/* Neon Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  font-family: var(--font-accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  border: none;
+  background: transparent;
+  outline: none;
+}
+
+.btn--neon-solid {
+  background-color: var(--primary-neon);
+  color: #0a0514;
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+}
+
+.btn--neon-solid:hover {
+  background-color: #fff;
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.8), 0 0 45px rgba(168, 85, 247, 0.6);
+  transform: translateY(-2px);
+}
+
+.btn--neon-outline {
+  border: 1px solid var(--primary-neon);
+  color: var(--primary-neon);
+  background: transparent;
+  box-shadow: inset 0 0 10px rgba(168, 85, 247, 0.1), 0 0 10px rgba(168, 85, 247, 0.1);
+}
+
+.btn--neon-outline:hover {
+  background-color: var(--primary-neon);
+  color: #0a0514;
+  box-shadow: inset 0 0 20px rgba(168, 85, 247, 0.5), 0 0 20px rgba(168, 85, 247, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Common Layout Containers */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Sticky Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(5, 1, 10, 0.7);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--glass-border);
+  transition: var(--transition-smooth);
+}
+
+.navbar__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+}
+
+.navbar__logo {
+  font-family: var(--font-accent);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-primary);
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+}
+
+.navbar__logo span {
+  color: var(--primary-neon);
+}
+
+.navbar__links {
+  display: flex;
+  gap: 32px;
+}
+
+.navbar__link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: var(--transition-smooth);
+  position: relative;
+}
+
+.navbar__link:hover, .navbar__link.active {
+  color: var(--text-primary);
+  text-shadow: 0 0 8px var(--primary-neon-glow);
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: var(--primary-neon);
+  transition: var(--transition-smooth);
+}
+
+.navbar__link:hover::after, .navbar__link.active::after {
+  width: 100%;
+  box-shadow: 0 0 10px var(--primary-neon);
+}
+
+/* Mobile Menu Toggle (Basic) */
+.navbar__toggle {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.navbar__toggle span {
+  width: 30px;
+  height: 2px;
+  background-color: var(--text-primary);
+  transition: var(--transition-smooth);
+}
+
+/* Common Footer */
+.footer {
+  border-top: 1px solid var(--glass-border);
+  padding: 60px 0 30px;
+  background-color: var(--bg-color);
+}
+
+.footer__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.footer__socials {
+  display: flex;
+  gap: 16px;
+}
+
+.footer__social-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: var(--transition-smooth);
+}
+
+.footer__social-icon:hover {
+  border-color: var(--primary-neon);
+  color: var(--primary-neon);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+  transform: translateY(-3px);
+}
+
+.footer__links {
+  display: flex;
+  gap: 24px;
+}
+
+.footer__link {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  transition: var(--transition-smooth);
+}
+
+.footer__link:hover {
+  color: var(--primary-neon);
+}
+
+.footer__copy {
+  margin-top: 24px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .navbar__links {
+    display: none;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background: var(--surface-color);
+    flex-direction: column;
+    padding: 24px;
+    gap: 24px;
+    text-align: center;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .navbar__links.active {
+    display: flex;
+  }
+
+  .navbar__toggle {
+    display: flex;
+  }
+}
+
+/* Global Utilities */
+.text-neon {
+  color: var(--primary-neon);
+  text-shadow: 0 0 8px rgba(168, 85, 247, 0.5);
+}
+
+.text-neon-secondary {
+  color: var(--secondary-neon);
+  text-shadow: 0 0 8px rgba(236, 72, 153, 0.5);
+}
+
+.hidden {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
